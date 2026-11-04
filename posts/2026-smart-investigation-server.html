@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="2026 智慧侦查服务器取证思路，记录火眼仿真、端口查看与数据解密过程。">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="2026智慧侦查（服务器思路）">
+    <meta property="og:description" content="2026 智慧侦查服务器取证思路，记录火眼仿真、端口查看与数据解密过程。">
+    <meta property="og:url" content="https://hxyz486.github.io/posts/2026-smart-investigation-server.html">
+    <link rel="canonical" href="https://hxyz486.github.io/posts/2026-smart-investigation-server.html">
+    <link rel="icon" type="image/png" href="../assets/favicon.png">
+    <title>2026智慧侦查（服务器思路） - 郝杏芸的博客</title>
+    <link rel="stylesheet" href="../styles.css?v=cd99b5aec99b">
+  </head>
+  <body class="article-page">
+    <header class="article-header">
+      <nav class="nav article-nav">
+        <a class="brand" href="../index.html"><img src="../assets/brand-icon.png" alt="" aria-hidden="true">郝杏芸的博客</a>
+        <a class="back-home" href="../index.html#posts">返回首页</a>
+      </nav>
+      <div class="article-hero">
+        <p class="eyebrow">Forensics / Writeup</p>
+        <h1>2026智慧侦查（服务器思路）</h1>
+        <p class="hero-copy">服务器取证中的仿真与解密思路。</p>
+      </div>
+    </header>
+    <main class="article-shell">
+      <article class="article-card">
+        <div class="article-meta">
+          <time datetime="2026-11-04">2026-11-04</time>
+          <span>取证复现</span>
+          <span>Writeup</span>
+        </div>
+        <div class="article-body">
+<p>因为本人已经把所有题目忘得一干二净了，也懒得去找原题，直接来说思路吧</p>
+<h2 id="section-1">仿真</h2>
+<p>火眼仿真很顺利，使用ss -lntp可以看到各个端口</p>
+<figure><img src="../assets/posts/2026-smart-investigation-server/image-01.png" alt="2026智慧侦查（服务器思路）：仿真截图 1" loading="lazy"></figure>
+<p>发现8080端口是nginx服务器，直接打开看看，发现直接是后台，接下来就是解密了</p>
+<figure><img src="../assets/posts/2026-smart-investigation-server/image-02.png" alt="2026智慧侦查（服务器思路）：仿真截图 2" loading="lazy"></figure>
+<h2 id="section-2">解密</h2>
+<p>浏览文件的时候发现是php语言，直接去域名文件夹里面找</p>
+<figure><img src="../assets/posts/2026-smart-investigation-server/image-03.png" alt="2026智慧侦查（服务器思路）：解密截图 3" loading="lazy"></figure>
+<p>还挺好找的，甚至是明文保存的私钥和向量</p>
+<figure><img src="../assets/posts/2026-smart-investigation-server/image-04.png" alt="2026智慧侦查（服务器思路）：解密截图 4" loading="lazy"></figure>
+<p>在火眼里面直接翻数据库可以找到</p>
+<figure><img src="../assets/posts/2026-smart-investigation-server/image-05.png" alt="2026智慧侦查（服务器思路）：解密截图 5" loading="lazy"></figure>
+<p>赛博厨子解密</p>
+<figure><img src="../assets/posts/2026-smart-investigation-server/image-06.png" alt="2026智慧侦查（服务器思路）：解密截图 6" loading="lazy"></figure>
+<p>Lot7788@2026</p>
+<p>成功登陆</p>
+<figure><img src="../assets/posts/2026-smart-investigation-server/image-07.png" alt="2026智慧侦查（服务器思路）：解密截图 7" loading="lazy"></figure>
+        </div>
+        <section class="comments-card">
+          <h2>评论</h2>
+          <p>可以直接用 GitHub 账号留言。</p>
+          <script src="https://utteranc.es/client.js" repo="hxyz486/hxyz486.github.io" issue-term="pathname" theme="github-light" crossorigin="anonymous" async></script>
+        </section>
+      </article>
+      <aside class="article-toc" aria-label="文章目录">
+        <div class="toc-card">
+          <p>目录</p>
+          <strong>2026智慧侦查（服务器思路）</strong>
+          <nav>
+<a class="toc-section" href="#section-1">仿真</a>
+<a class="toc-section" href="#section-2">解密</a>
+          </nav>
+        </div>
+      </aside>
+    </main>
+    <footer class="footer">
+      <div class="footer-meta">
+        <p>共撰写了 <strong>12</strong> 篇文章</p>
+        <p>博客已运行 <span data-site-runtime data-start="2026-05-31T09:28:56+08:00">0 天 0 小时 0 分钟 0 秒</span></p>
+      </div>
+      <p>Powered by GitHub Pages · <a href="https://hxyz486.github.io/">https://hxyz486.github.io/</a> · © 2026 郝杏芸</p>
+    </footer>
+    <script src="../site.js"></script>
+  </body>
+</html>
