@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="2026数证杯初赛（车联网）">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="2026数证杯初赛（车联网）">
+    <meta property="og:description" content="2026数证杯初赛（车联网）">
+    <meta property="og:url" content="https://hxyz486.github.io/posts/2026%E6%95%B0%E8%AF%81%E6%9D%AF%E5%88%9D%E8%B5%9B-%E8%BD%A6%E8%81%94%E7%BD%91.html">
+    <link rel="canonical" href="https://hxyz486.github.io/posts/2026%E6%95%B0%E8%AF%81%E6%9D%AF%E5%88%9D%E8%B5%9B-%E8%BD%A6%E8%81%94%E7%BD%91.html">
+    <link rel="icon" type="image/png" href="../assets/favicon.png">
+    <title>2026数证杯初赛（车联网） - 郝杏芸的博客</title>
+    <link rel="stylesheet" href="../styles.css?v=cd99b5aec99b">
+  </head>
+  <body class="article-page">
+    <header class="article-header">
+      <nav class="nav article-nav">
+        <a class="brand" href="../index.html"><img src="../assets/brand-icon.png" alt="" aria-hidden="true">郝杏芸的博客</a>
+        <a class="back-home" href="../index.html#posts">返回首页</a>
+      </nav>
+      <div class="article-hero">
+        <p class="eyebrow">取证复现</p>
+        <h1>2026数证杯初赛（车联网）</h1>
+        
+      </div>
+    </header>
+    <main class="article-shell">
+      <article class="article-card">
+        <div class="article-meta">
+          <time datetime="2026-12-08">2026-12-08</time>
+          <span>取证复现</span>
+        </div>
+        <div class="article-body">
+<ul>
+<li><strong>BydLogTool.apk（文件）</strong>：比亚迪车机系统自带的日志控制与导出工具，主要用于车机日志打包、调试与故障信息收集</li>
+<li><strong>EDR（文件夹）</strong>：存放<strong>事件数据记录系统（Event Data Recorder，俗称车辆“黑匣子”）</strong> 的相关数据，用于记录碰撞、紧急制动或特定触发事件前后的车速、挡位、操作状态等行车数据。</li>
+<li><strong>RW（文件夹）</strong>：荣威</li>
+<li><strong>NIO（文件夹）</strong>：蔚来</li>
+<li><strong>XP（文件夹）</strong>：小鹏</li>
+<li><strong>BYD_Logs（文件夹）</strong>：比亚迪</li>
+</ul>
+<h3 id="1-请分析-rw-车机镜像检材-找出该车机记录的车辆-vin-车架号-答案格式-17-位大写字母和数字组合-如-lgxc74c45n0077021">1. 请分析 RW 车机镜像检材，找出该车机记录的车辆 VIN（车架号）。（答案格式：17 位大写字母和数字组合，如 LGXC74C45N0077021）</h3>
+<p>打开RW\rw\分区16_private[hda15]\jarvis路径下的status.db<img src="../assets/posts/2026%E6%95%B0%E8%AF%81%E6%9D%AF%E5%88%9D%E8%B5%9B-%E8%BD%A6%E8%81%94%E7%BD%91/9361526c3e28-file-20261207085252618.png" alt="" loading="lazy"><br>
+里面记录了vin的值<br>
+<img src="../assets/posts/2026%E6%95%B0%E8%AF%81%E6%9D%AF%E5%88%9D%E8%B5%9B-%E8%BD%A6%E8%81%94%E7%BD%91/71920cfdeea6-file-20261207085658604.png" alt="" loading="lazy"><br>
+LSJA24U67HS120610</p>
+<h3 id="2-请分析-rw-车机镜像检材中的埋点数据库-车辆在-2024-年-7-月-11-日完成了一次完整的上电到下电过程-startcar-至-stallcar-请给出该次上电时刻与下电时刻-均精确到秒-舍去毫秒-答案格式-2026-08-05-08-03-07-2026-08-05-08-49-29">2. 请分析 RW 车机镜像检材中的埋点数据库，车辆在 2024 年 7 月 11 日完成了一次完整的上电到下电过程（StartCar 至 StallCar）。请给出该次上电时刻与下电时刻（均精确到秒，舍去毫秒）。（答案格式：2026-08-05 08:03:07、2026-08-05 08:49:29）</h3>
+<p>分区16_private[hda15]\datasensoring\coredata路径下的datadriver.db<br>
+2024 年 7 月 11 日对应时间戳为1720627200000 和1720713600000之间,sql查询后导出<br>
+<img src="../assets/posts/2026%E6%95%B0%E8%AF%81%E6%9D%AF%E5%88%9D%E8%B5%9B-%E8%BD%A6%E8%81%94%E7%BD%91/619c01f7570a-file-20261207094445086.png" alt="" loading="lazy"><br>
+1720655562638,1720658284223</p>
+<h3 id="3-请分析-rw-车机镜像检材-找出该车机地图应用中登记的本车车牌号码-答案格式-冀a12345-省份简称-字母数字组合">3. 请分析 RW 车机镜像检材，找出该车机地图应用中登记的本车车牌号码。（答案格式：冀A12345，省份简称＋字母数字组合）</h3>
+<p>rw\分区15_data[hda14]\yunos\opt\data\1\com.yunos.map\local\caaa39ee146b690f0f39e0de1ccc013c_b7369e27f865067a446d718d84452865.db<br>
+<img src="../assets/posts/2026%E6%95%B0%E8%AF%81%E6%9D%AF%E5%88%9D%E8%B5%9B-%E8%BD%A6%E8%81%94%E7%BD%91/e629090c1427-file-20261207183042206.png" alt="" loading="lazy"><br>
+冀EB050A</p>
+<h3 id="4-请分析byd_logs镜像检材-找出车辆在时间点2024-07-16-10-53-06-071时刻的车速及挡位-d-n-r-p-答案格式-6-8-p">4. 请分析BYD_Logs镜像检材，找出车辆在时间点2024-07-16 10:53:06.071时刻的车速及挡位(D、N、R、P)（答案格式：6.8、P）</h3>
+<p><img src="../assets/posts/2026%E6%95%B0%E8%AF%81%E6%9D%AF%E5%88%9D%E8%B5%9B-%E8%BD%A6%E8%81%94%E7%BD%91/c57654241cf2-file-20261207183838325.png" alt="" loading="lazy"><br>
+3.2、R</p>
+<h3 id="5-请分析byd_logs镜像检材-计算该车辆在时间点-2024-07-16-10-53-43-374前后1秒区间内方向角的变化量-变化量-区间末值-区间初值-结果为负表示航向角减小-答案格式-变化量保留整数--88">5. 请分析BYD_Logs镜像检材，计算该车辆在时间点 2024-07-16 10:53:43.374前后1秒区间内方向角的变化量 （变化量=区间末值-区间初值，结果为负表示航向角减小）？（答案格式：变化量保留整数，-88）</h3>
+<p>初始<br>
+<img src="../assets/posts/2026%E6%95%B0%E8%AF%81%E6%9D%AF%E5%88%9D%E8%B5%9B-%E8%BD%A6%E8%81%94%E7%BD%91/5aef6add0082-file-20261207185210939.png" alt="" loading="lazy"><br>
+末尾<br>
+<img src="../assets/posts/2026%E6%95%B0%E8%AF%81%E6%9D%AF%E5%88%9D%E8%B5%9B-%E8%BD%A6%E8%81%94%E7%BD%91/0ecc61406360-file-20261207185354463.png" alt="" loading="lazy"><br>
+214.8-258.2=- 43.4<br>
+-43</p>
+<h3 id="6-请分析-byd_logs-镜像检材-找出车辆轨迹信息-确认车辆在-2024-07-15-日到过哪里-答案格式-市">6. 请分析 BYD_Logs 镜像检材，找出车辆轨迹信息，确认车辆在 2024-07-15 日到过哪里；（答案格式：市）</h3>
+<p>随便找一个值定位就是<br>
+<img src="../assets/posts/2026%E6%95%B0%E8%AF%81%E6%9D%AF%E5%88%9D%E8%B5%9B-%E8%BD%A6%E8%81%94%E7%BD%91/ceb22622ac80-file-20261207185710455.png" alt="" loading="lazy"><br>
+mLongitude is 112.68390227 mLatitude is 37.70033215<br>
+<img src="../assets/posts/2026%E6%95%B0%E8%AF%81%E6%9D%AF%E5%88%9D%E8%B5%9B-%E8%BD%A6%E8%81%94%E7%BD%91/f630840837a7-file-20261207185906837.png" alt="" loading="lazy"><br>
+晋中市</p>
+<h3 id="7-请分析byd_logs镜像检材-车机升级后记录的日志被加密了-对比亚迪日志压缩包-logs-all2025-02-17-15-27-42-0800_713639_2025021715_1-zip进行分析-bydlogtool-apk逆向分析-得到解压密码是-答案格式-rgvc3j5q">7. 请分析BYD_Logs镜像检材，车机升级后记录的日志被加密了，对比亚迪日志压缩包\logs\ All2025-02-17-15-27-42+0800_713639_2025021715_1.zip进行分析（BydLogTool.apk逆向分析）得到解压密码是？（答案格式：rGVc3j5Q）</h3>
+<p>没兴趣逆向了，大家看看ai的解析吧<br>
+<img src="../assets/posts/2026%E6%95%B0%E8%AF%81%E6%9D%AF%E5%88%9D%E8%B5%9B-%E8%BD%A6%E8%81%94%E7%BD%91/01d2310a1e01-file-20261207200026225.png" alt="" loading="lazy"><br>
+qS@1ys1u</p>
+<h3 id="8-某车辆于夜间发生交通事故-请依据-edr-事件数据记录-判断碰撞发生瞬间-时间-0-00-秒-驾驶员的油门踏板开度-以及该值是否为事故前-5-秒内的最大值-答案格式-21-是-开度为十进制整数-后接-是-或-否">8. 某车辆于夜间发生交通事故。请依据 EDR 事件数据记录，判断碰撞发生瞬间（时间 0.00 秒）驾驶员的油门踏板开度，以及该值是否为事故前 5 秒内的最大值。（答案格式：21、是，开度为十进制整数，后接“是”或“否”）</h3>
+<p>长得真是清秀啊，慈眉善目的检材<br>
+<img src="../assets/posts/2026%E6%95%B0%E8%AF%81%E6%9D%AF%E5%88%9D%E8%B5%9B-%E8%BD%A6%E8%81%94%E7%BD%91/4be9e588cc34-file-20261207200755456.png" alt="" loading="lazy"><br>
+是</p>
+<h3 id="9-某车辆于夜间发生交通事故-请依据-edr-事件数据记录-给出事故发生时间及碰撞类型-正碰-侧碰-后碰-已知该车型-edr-纵向速度变化量以车辆前进方向为正-答案格式-2026-08-26-14-59-59-碰">9. 某车辆于夜间发生交通事故，请依据 EDR 事件数据记录，给出事故发生时间及碰撞类型(正碰、侧碰、后碰)，已知该车型 EDR 纵向速度变化量以车辆前进方向为正。（答案格式：2026-08-26 14:59:59、碰）</h3>
+<p>纵向变化为+14，横向才+1，所以是后碰，时间文件开头给了<br>
+<img src="../assets/posts/2026%E6%95%B0%E8%AF%81%E6%9D%AF%E5%88%9D%E8%B5%9B-%E8%BD%A6%E8%81%94%E7%BD%91/ec4e8ae41368-file-20261207201342727.png" alt="" loading="lazy"><br>
+2024-09-04 23:55:02、后碰</p>
+<h3 id="10-请分析nio镜像检材-判断车辆发生事故的时间-精确到分钟即可-答案格式-2026-08-05-08-03">10. 请分析NIO镜像检材，判断车辆发生事故的时间（精确到分钟即可）？（答案格式：2026-08-05 08:03）</h3>
+<p>这玩意还需要解析。。。直接ai写吧<br>
+<img src="../assets/posts/2026%E6%95%B0%E8%AF%81%E6%9D%AF%E5%88%9D%E8%B5%9B-%E8%BD%A6%E8%81%94%E7%BD%91/187dc57e5e79-file-20261208075547561.png" alt="" loading="lazy"><br>
+2021-08-12 14:20</p>
+<h3 id="11-请分析-xp-镜像检材-判断车辆发生事故的地点-即经度和纬度-答案格式-e116-36-26-49-n29-40-38-29">11. 请分析 XP 镜像检材，判断车辆发生事故的地点，即经度和纬度；（答案格式：E116°36'26.49''、N29°40'38.29''）</h3>
+<p><img src="../assets/posts/2026%E6%95%B0%E8%AF%81%E6%9D%AF%E5%88%9D%E8%B5%9B-%E8%BD%A6%E8%81%94%E7%BD%91/06d7c44ad8a7-file-20261208075723501.png" alt="" loading="lazy"><br>
+E106°15'26.99''、N31°17'12.69''</p>
+<h3 id="12-请分析-xp-镜像检材-承前述车辆事故当日曾经过涉水路段-请确认该车涉水地点的经度和纬度-答案格式-e116-36-26-49-n29-40-38-29">12. 请分析 XP 镜像检材，承前述车辆事故当日曾经过涉水路段，请确认该车涉水地点的经度和纬度。（答案格式：E116°36'26.49''、N29°40'38.29''）</h3>
+<p>E106°14'37.84''、N31°17'46.82''<br>
+<img src="../assets/posts/2026%E6%95%B0%E8%AF%81%E6%9D%AF%E5%88%9D%E8%B5%9B-%E8%BD%A6%E8%81%94%E7%BD%91/6f902983231e-file-20261208075753315.png" alt="" loading="lazy"></p>
+
+        </div>
+        <section class="comments-card">
+          <h2>评论</h2>
+          <p>可以直接用 GitHub 账号留言。</p>
+          <script src="https://utteranc.es/client.js" repo="hxyz486/hxyz486.github.io" issue-term="pathname" theme="github-light" crossorigin="anonymous" async></script>
+        </section>
+      </article>
+      <aside class="article-toc" aria-label="文章目录">
+        <div class="toc-card">
+          <p>目录</p>
+          <strong>2026数证杯初赛（车联网）</strong>
+          <nav>
+            <a class="toc-item" href="#1-%E8%AF%B7%E5%88%86%E6%9E%90-rw-%E8%BD%A6%E6%9C%BA%E9%95%9C%E5%83%8F%E6%A3%80%E6%9D%90-%E6%89%BE%E5%87%BA%E8%AF%A5%E8%BD%A6%E6%9C%BA%E8%AE%B0%E5%BD%95%E7%9A%84%E8%BD%A6%E8%BE%86-vin-%E8%BD%A6%E6%9E%B6%E5%8F%B7-%E7%AD%94%E6%A1%88%E6%A0%BC%E5%BC%8F-17-%E4%BD%8D%E5%A4%A7%E5%86%99%E5%AD%97%E6%AF%8D%E5%92%8C%E6%95%B0%E5%AD%97%E7%BB%84%E5%90%88-%E5%A6%82-lgxc74c45n0077021">1. 请分析 RW 车机镜像检材，找出该车机记录的车辆 VIN（车架号）。（答案格式：17 位大写字母和数字组合，如 LGXC74C45N0077021）</a>
+            <a class="toc-item" href="#2-%E8%AF%B7%E5%88%86%E6%9E%90-rw-%E8%BD%A6%E6%9C%BA%E9%95%9C%E5%83%8F%E6%A3%80%E6%9D%90%E4%B8%AD%E7%9A%84%E5%9F%8B%E7%82%B9%E6%95%B0%E6%8D%AE%E5%BA%93-%E8%BD%A6%E8%BE%86%E5%9C%A8-2024-%E5%B9%B4-7-%E6%9C%88-11-%E6%97%A5%E5%AE%8C%E6%88%90%E4%BA%86%E4%B8%80%E6%AC%A1%E5%AE%8C%E6%95%B4%E7%9A%84%E4%B8%8A%E7%94%B5%E5%88%B0%E4%B8%8B%E7%94%B5%E8%BF%87%E7%A8%8B-startcar-%E8%87%B3-stallcar-%E8%AF%B7%E7%BB%99%E5%87%BA%E8%AF%A5%E6%AC%A1%E4%B8%8A%E7%94%B5%E6%97%B6%E5%88%BB%E4%B8%8E%E4%B8%8B%E7%94%B5%E6%97%B6%E5%88%BB-%E5%9D%87%E7%B2%BE%E7%A1%AE%E5%88%B0%E7%A7%92-%E8%88%8D%E5%8E%BB%E6%AF%AB%E7%A7%92-%E7%AD%94%E6%A1%88%E6%A0%BC%E5%BC%8F-2026-08-05-08-03-07-2026-08-05-08-49-29">2. 请分析 RW 车机镜像检材中的埋点数据库，车辆在 2024 年 7 月 11 日完成了一次完整的上电到下电过程（StartCar 至 StallCar）。请给出该次上电时刻与下电时刻（均精确到秒，舍去毫秒）。（答案格式：2026-08-05 08:03:07、2026-08-05 08:49:29）</a>
+            <a class="toc-item" href="#3-%E8%AF%B7%E5%88%86%E6%9E%90-rw-%E8%BD%A6%E6%9C%BA%E9%95%9C%E5%83%8F%E6%A3%80%E6%9D%90-%E6%89%BE%E5%87%BA%E8%AF%A5%E8%BD%A6%E6%9C%BA%E5%9C%B0%E5%9B%BE%E5%BA%94%E7%94%A8%E4%B8%AD%E7%99%BB%E8%AE%B0%E7%9A%84%E6%9C%AC%E8%BD%A6%E8%BD%A6%E7%89%8C%E5%8F%B7%E7%A0%81-%E7%AD%94%E6%A1%88%E6%A0%BC%E5%BC%8F-%E5%86%80a12345-%E7%9C%81%E4%BB%BD%E7%AE%80%E7%A7%B0-%E5%AD%97%E6%AF%8D%E6%95%B0%E5%AD%97%E7%BB%84%E5%90%88">3. 请分析 RW 车机镜像检材，找出该车机地图应用中登记的本车车牌号码。（答案格式：冀A12345，省份简称＋字母数字组合）</a>
+            <a class="toc-item" href="#4-%E8%AF%B7%E5%88%86%E6%9E%90byd_logs%E9%95%9C%E5%83%8F%E6%A3%80%E6%9D%90-%E6%89%BE%E5%87%BA%E8%BD%A6%E8%BE%86%E5%9C%A8%E6%97%B6%E9%97%B4%E7%82%B92024-07-16-10-53-06-071%E6%97%B6%E5%88%BB%E7%9A%84%E8%BD%A6%E9%80%9F%E5%8F%8A%E6%8C%A1%E4%BD%8D-d-n-r-p-%E7%AD%94%E6%A1%88%E6%A0%BC%E5%BC%8F-6-8-p">4. 请分析BYD_Logs镜像检材，找出车辆在时间点2024-07-16 10:53:06.071时刻的车速及挡位(D、N、R、P)（答案格式：6.8、P）</a>
+            <a class="toc-item" href="#5-%E8%AF%B7%E5%88%86%E6%9E%90byd_logs%E9%95%9C%E5%83%8F%E6%A3%80%E6%9D%90-%E8%AE%A1%E7%AE%97%E8%AF%A5%E8%BD%A6%E8%BE%86%E5%9C%A8%E6%97%B6%E9%97%B4%E7%82%B9-2024-07-16-10-53-43-374%E5%89%8D%E5%90%8E1%E7%A7%92%E5%8C%BA%E9%97%B4%E5%86%85%E6%96%B9%E5%90%91%E8%A7%92%E7%9A%84%E5%8F%98%E5%8C%96%E9%87%8F-%E5%8F%98%E5%8C%96%E9%87%8F-%E5%8C%BA%E9%97%B4%E6%9C%AB%E5%80%BC-%E5%8C%BA%E9%97%B4%E5%88%9D%E5%80%BC-%E7%BB%93%E6%9E%9C%E4%B8%BA%E8%B4%9F%E8%A1%A8%E7%A4%BA%E8%88%AA%E5%90%91%E8%A7%92%E5%87%8F%E5%B0%8F-%E7%AD%94%E6%A1%88%E6%A0%BC%E5%BC%8F-%E5%8F%98%E5%8C%96%E9%87%8F%E4%BF%9D%E7%95%99%E6%95%B4%E6%95%B0--88">5. 请分析BYD_Logs镜像检材，计算该车辆在时间点 2024-07-16 10:53:43.374前后1秒区间内方向角的变化量 （变化量=区间末值-区间初值，结果为负表示航向角减小）？（答案格式：变化量保留整数，-88）</a>
+            <a class="toc-item" href="#6-%E8%AF%B7%E5%88%86%E6%9E%90-byd_logs-%E9%95%9C%E5%83%8F%E6%A3%80%E6%9D%90-%E6%89%BE%E5%87%BA%E8%BD%A6%E8%BE%86%E8%BD%A8%E8%BF%B9%E4%BF%A1%E6%81%AF-%E7%A1%AE%E8%AE%A4%E8%BD%A6%E8%BE%86%E5%9C%A8-2024-07-15-%E6%97%A5%E5%88%B0%E8%BF%87%E5%93%AA%E9%87%8C-%E7%AD%94%E6%A1%88%E6%A0%BC%E5%BC%8F-%E5%B8%82">6. 请分析 BYD_Logs 镜像检材，找出车辆轨迹信息，确认车辆在 2024-07-15 日到过哪里；（答案格式：市）</a>
+            <a class="toc-item" href="#7-%E8%AF%B7%E5%88%86%E6%9E%90byd_logs%E9%95%9C%E5%83%8F%E6%A3%80%E6%9D%90-%E8%BD%A6%E6%9C%BA%E5%8D%87%E7%BA%A7%E5%90%8E%E8%AE%B0%E5%BD%95%E7%9A%84%E6%97%A5%E5%BF%97%E8%A2%AB%E5%8A%A0%E5%AF%86%E4%BA%86-%E5%AF%B9%E6%AF%94%E4%BA%9A%E8%BF%AA%E6%97%A5%E5%BF%97%E5%8E%8B%E7%BC%A9%E5%8C%85-logs-all2025-02-17-15-27-42-0800_713639_2025021715_1-zip%E8%BF%9B%E8%A1%8C%E5%88%86%E6%9E%90-bydlogtool-apk%E9%80%86%E5%90%91%E5%88%86%E6%9E%90-%E5%BE%97%E5%88%B0%E8%A7%A3%E5%8E%8B%E5%AF%86%E7%A0%81%E6%98%AF-%E7%AD%94%E6%A1%88%E6%A0%BC%E5%BC%8F-rgvc3j5q">7. 请分析BYD_Logs镜像检材，车机升级后记录的日志被加密了，对比亚迪日志压缩包\logs\ All2025-02-17-15-27-42+0800_713639_2025021715_1.zip进行分析（BydLogTool.apk逆向分析）得到解压密码是？（答案格式：rGVc3j5Q）</a>
+            <a class="toc-item" href="#8-%E6%9F%90%E8%BD%A6%E8%BE%86%E4%BA%8E%E5%A4%9C%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%A4%E9%80%9A%E4%BA%8B%E6%95%85-%E8%AF%B7%E4%BE%9D%E6%8D%AE-edr-%E4%BA%8B%E4%BB%B6%E6%95%B0%E6%8D%AE%E8%AE%B0%E5%BD%95-%E5%88%A4%E6%96%AD%E7%A2%B0%E6%92%9E%E5%8F%91%E7%94%9F%E7%9E%AC%E9%97%B4-%E6%97%B6%E9%97%B4-0-00-%E7%A7%92-%E9%A9%BE%E9%A9%B6%E5%91%98%E7%9A%84%E6%B2%B9%E9%97%A8%E8%B8%8F%E6%9D%BF%E5%BC%80%E5%BA%A6-%E4%BB%A5%E5%8F%8A%E8%AF%A5%E5%80%BC%E6%98%AF%E5%90%A6%E4%B8%BA%E4%BA%8B%E6%95%85%E5%89%8D-5-%E7%A7%92%E5%86%85%E7%9A%84%E6%9C%80%E5%A4%A7%E5%80%BC-%E7%AD%94%E6%A1%88%E6%A0%BC%E5%BC%8F-21-%E6%98%AF-%E5%BC%80%E5%BA%A6%E4%B8%BA%E5%8D%81%E8%BF%9B%E5%88%B6%E6%95%B4%E6%95%B0-%E5%90%8E%E6%8E%A5-%E6%98%AF-%E6%88%96-%E5%90%A6">8. 某车辆于夜间发生交通事故。请依据 EDR 事件数据记录，判断碰撞发生瞬间（时间 0.00 秒）驾驶员的油门踏板开度，以及该值是否为事故前 5 秒内的最大值。（答案格式：21、是，开度为十进制整数，后接“是”或“否”）</a>
+            <a class="toc-item" href="#9-%E6%9F%90%E8%BD%A6%E8%BE%86%E4%BA%8E%E5%A4%9C%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%A4%E9%80%9A%E4%BA%8B%E6%95%85-%E8%AF%B7%E4%BE%9D%E6%8D%AE-edr-%E4%BA%8B%E4%BB%B6%E6%95%B0%E6%8D%AE%E8%AE%B0%E5%BD%95-%E7%BB%99%E5%87%BA%E4%BA%8B%E6%95%85%E5%8F%91%E7%94%9F%E6%97%B6%E9%97%B4%E5%8F%8A%E7%A2%B0%E6%92%9E%E7%B1%BB%E5%9E%8B-%E6%AD%A3%E7%A2%B0-%E4%BE%A7%E7%A2%B0-%E5%90%8E%E7%A2%B0-%E5%B7%B2%E7%9F%A5%E8%AF%A5%E8%BD%A6%E5%9E%8B-edr-%E7%BA%B5%E5%90%91%E9%80%9F%E5%BA%A6%E5%8F%98%E5%8C%96%E9%87%8F%E4%BB%A5%E8%BD%A6%E8%BE%86%E5%89%8D%E8%BF%9B%E6%96%B9%E5%90%91%E4%B8%BA%E6%AD%A3-%E7%AD%94%E6%A1%88%E6%A0%BC%E5%BC%8F-2026-08-26-14-59-59-%E7%A2%B0">9. 某车辆于夜间发生交通事故，请依据 EDR 事件数据记录，给出事故发生时间及碰撞类型(正碰、侧碰、后碰)，已知该车型 EDR 纵向速度变化量以车辆前进方向为正。（答案格式：2026-08-26 14:59:59、碰）</a>
+            <a class="toc-item" href="#10-%E8%AF%B7%E5%88%86%E6%9E%90nio%E9%95%9C%E5%83%8F%E6%A3%80%E6%9D%90-%E5%88%A4%E6%96%AD%E8%BD%A6%E8%BE%86%E5%8F%91%E7%94%9F%E4%BA%8B%E6%95%85%E7%9A%84%E6%97%B6%E9%97%B4-%E7%B2%BE%E7%A1%AE%E5%88%B0%E5%88%86%E9%92%9F%E5%8D%B3%E5%8F%AF-%E7%AD%94%E6%A1%88%E6%A0%BC%E5%BC%8F-2026-08-05-08-03">10. 请分析NIO镜像检材，判断车辆发生事故的时间（精确到分钟即可）？（答案格式：2026-08-05 08:03）</a>
+            <a class="toc-item" href="#11-%E8%AF%B7%E5%88%86%E6%9E%90-xp-%E9%95%9C%E5%83%8F%E6%A3%80%E6%9D%90-%E5%88%A4%E6%96%AD%E8%BD%A6%E8%BE%86%E5%8F%91%E7%94%9F%E4%BA%8B%E6%95%85%E7%9A%84%E5%9C%B0%E7%82%B9-%E5%8D%B3%E7%BB%8F%E5%BA%A6%E5%92%8C%E7%BA%AC%E5%BA%A6-%E7%AD%94%E6%A1%88%E6%A0%BC%E5%BC%8F-e116-36-26-49-n29-40-38-29">11. 请分析 XP 镜像检材，判断车辆发生事故的地点，即经度和纬度；（答案格式：E116°36'26.49''、N29°40'38.29''）</a>
+            <a class="toc-item" href="#12-%E8%AF%B7%E5%88%86%E6%9E%90-xp-%E9%95%9C%E5%83%8F%E6%A3%80%E6%9D%90-%E6%89%BF%E5%89%8D%E8%BF%B0%E8%BD%A6%E8%BE%86%E4%BA%8B%E6%95%85%E5%BD%93%E6%97%A5%E6%9B%BE%E7%BB%8F%E8%BF%87%E6%B6%89%E6%B0%B4%E8%B7%AF%E6%AE%B5-%E8%AF%B7%E7%A1%AE%E8%AE%A4%E8%AF%A5%E8%BD%A6%E6%B6%89%E6%B0%B4%E5%9C%B0%E7%82%B9%E7%9A%84%E7%BB%8F%E5%BA%A6%E5%92%8C%E7%BA%AC%E5%BA%A6-%E7%AD%94%E6%A1%88%E6%A0%BC%E5%BC%8F-e116-36-26-49-n29-40-38-29">12. 请分析 XP 镜像检材，承前述车辆事故当日曾经过涉水路段，请确认该车涉水地点的经度和纬度。（答案格式：E116°36'26.49''、N29°40'38.29''）</a>
+          </nav>
+        </div>
+      </aside>
+    </main>
+    <footer class="footer">
+      <div class="footer-meta">
+        <p>共撰写了 <strong>14</strong> 篇文章</p>
+        <p>博客已运行 <span data-site-runtime data-start="2026-05-31T09:28:56+08:00">0 天 0 小时 0 分钟 0 秒</span></p>
+      </div>
+      <p>Powered by GitHub Pages · <a href="https://hxyz486.github.io/">https://hxyz486.github.io/</a></p>
+    </footer>
+    <script src="../site.js"></script>
+  </body>
+</html>
