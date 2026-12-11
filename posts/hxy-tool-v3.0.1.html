@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="统一工具页面配色，更新做题笔记和 SSH 终端，新增文件夹碎块智能还原。附 Windows 安装包和 20 个工具的界面截图。">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="HXY 工具箱 v3.0.1">
+    <meta property="og:description" content="统一工具页面配色，更新做题笔记和 SSH 终端，新增文件夹碎块智能还原。附 Windows 安装包和 20 个工具的界面截图。">
+    <meta property="og:url" content="https://hxyz486.github.io/posts/hxy-tool-v3.0.1.html">
+    <meta property="og:image" content="https://hxyz486.github.io/assets/posts/hxy-tool-v3.0.1/overview.webp">
+    <link rel="canonical" href="https://hxyz486.github.io/posts/hxy-tool-v3.0.1.html">
+    <link rel="icon" type="image/png" href="../assets/favicon.png">
+    <link rel="stylesheet" href="../styles.css?v=cd99b5aec99b">
+    <title>HXY 工具箱 v3.0.1 - 郝杏芸的博客</title>
+    <style>
+      .hxy-gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 280px),1fr)); gap:14px; }
+      .article-body .hxy-gallery figure { margin:0 0 12px; min-width:0; }
+      .hxy-gallery img { width:100%; }
+      .article-body figcaption { font-size:.9em; margin-top:7px; }
+    </style>
+  </head>
+  <body class="article-page">
+    <header class="article-header">
+      <nav class="nav article-nav">
+        <a class="brand" href="../index.html"><img src="../assets/brand-icon.png" alt="" aria-hidden="true">郝杏芸的博客</a>
+        <a class="back-home" href="../index.html#posts">返回首页</a>
+      </nav>
+      <div class="article-hero">
+        <p class="eyebrow">工具</p>
+        <h1>HXY 工具箱 v3.0.1</h1>
+        <p class="hero-copy">统一工具页面配色，更新做题笔记和 SSH 终端，新增文件夹碎块智能还原。附 Windows 安装包和 20 个工具的界面截图。</p>
+      </div>
+    </header>
+    <main class="article-shell">
+      <article class="article-card">
+        <div class="article-meta"><time datetime="2026-12-11">2026-12-11</time><span>工具</span></div>
+        <div class="article-body">
+<p>HXY 工具箱 v3.0.1 延续了 3.0 的 Tauri 桌面布局。这次补齐了工具页里残留的旧配色，重做了 SSH 终端面板，并加上文件夹碎块自动还原。</p>
+<figure><a href="../assets/posts/hxy-tool-v3.0.1/overview.webp"><img src="../assets/posts/hxy-tool-v3.0.1/overview.webp" alt="浅色主题的工具箱总览" loading="lazy"></a><figcaption>浅色主题的工具箱总览</figcaption></figure>
+<h2 id="notes">界面与做题笔记</h2>
+<p>笔记树中，当前笔记使用与侧栏一致的强调色，选中的文件夹用浅底标记。重命名和删除换成统一的图标按钮。浅色、深色主题中的悬停、选中和弹窗也沿用工作区配色。</p>
+<p>做题笔记直接编辑纯文本，新建笔记默认保存为 <code>.txt</code>。已有 <code>.md</code> 和 <code>.markdown</code> 文件可以打开并编辑原文，标题标记和链接以文本形式显示。</p>
+<figure><a href="../assets/posts/hxy-tool-v3.0.1/notebook.webp"><img src="../assets/posts/hxy-tool-v3.0.1/notebook.webp" alt="做题笔记的文件树与编辑区" loading="lazy"></a><figcaption>做题笔记的文件树与编辑区</figcaption></figure>
+<figure><a href="../assets/posts/hxy-tool-v3.0.1/notebook-dark.webp"><img src="../assets/posts/hxy-tool-v3.0.1/notebook-dark.webp" alt="深色主题下的做题笔记" loading="lazy"></a><figcaption>深色主题下的做题笔记</figcaption></figure>
+<h2 id="ssh">SSH 终端</h2>
+<p>连接表单与终端并排显示，终端顶栏集中展示连接目标、连接状态和常用操作。连接后可直接在终端输入，也可用下方输入栏发送命令。终端获得焦点时显示细竖线光标，失焦时隐藏。</p>
+<figure><a href="../assets/posts/hxy-tool-v3.0.1/ssh.webp"><img src="../assets/posts/hxy-tool-v3.0.1/ssh.webp" alt="深色 SSH 终端和连接面板" loading="lazy"></a><figcaption>深色 SSH 终端和连接面板</figcaption></figure>
+<h2 id="jigsaw">智能拼图</h2>
+<p>在「全流程拼图」中切到「智能拼图」，选择同一张图的矩形碎块所在文件夹。工具优先读取 <code>r1_c1</code> 形式的行列编号，也能根据相邻碎块的边缘推断网格和顺序。宽高都留空会按碎块尺寸还原，只填一边会等比缩放，两边都填则会拉伸到指定尺寸。结果保存为 PNG。</p>
+<figure><a href="../assets/posts/hxy-tool-v3.0.1/jigsaw.webp"><img src="../assets/posts/hxy-tool-v3.0.1/jigsaw.webp" alt="智能拼图的文件夹和输出尺寸设置" loading="lazy"></a><figcaption>智能拼图的文件夹和输出尺寸设置</figcaption></figure>
+<figure><a href="../assets/posts/hxy-tool-v3.0.1/smart-jigsaw-result.webp"><img src="../assets/posts/hxy-tool-v3.0.1/smart-jigsaw-result.webp" alt="用六个矩形碎块还原的示例" loading="lazy"></a><figcaption>用六个矩形碎块还原的示例</figcaption></figure>
+<h2 id="download">下载与安装</h2>
+<p>Windows x64 安装包约 1.41 GB，包含本地 Python 运行时、OCR 组件与 Hy-MT2 1.8B 离线模型。同机的有效激活可以继续使用。AIM 镜像挂载需安装官方 Arsenal Image Mounter，并在工具页选择 <code>aim_cli.exe</code>。</p>
+<ul>
+<li><a href="https://github.com/hxyz486/Forensic-Tool/releases/download/v3.0.1/HXY-Tool-v3.0.1-win64-setup.exe">下载 Windows x64 安装包</a></li>
+<li><a href="https://github.com/hxyz486/Forensic-Tool/releases/tag/v3.0.1">查看发布说明、SHA-256 清单和 GPG 签名</a></li>
+<li><a href="https://github.com/hxyz486/Forensic-Tool/releases/download/v3.0.1/HXY-Tool-v3.0.1-screenshots.zip">下载完整截图包</a></li>
+</ul>
+<h2 id="gallery">各工具截图</h2>
+<p>截图来自 v3.0.1 的运行界面，使用独立测试数据。</p>
+<h3>文本与数据</h3>
+<div class="hxy-gallery">
+<figure><a href="../assets/posts/hxy-tool-v3.0.1/timestamp.webp"><img src="../assets/posts/hxy-tool-v3.0.1/timestamp.webp" alt="时间戳转换" width="1440" height="930" loading="lazy"></a><figcaption>时间戳转换</figcaption></figure>
+<figure><a href="../assets/posts/hxy-tool-v3.0.1/sql.webp"><img src="../assets/posts/hxy-tool-v3.0.1/sql.webp" alt="SQL 文档转换" width="1440" height="930" loading="lazy"></a><figcaption>SQL 文档转换</figcaption></figure>
+<figure><a href="../assets/posts/hxy-tool-v3.0.1/coordinates.webp"><img src="../assets/posts/hxy-tool-v3.0.1/coordinates.webp" alt="经纬度定位" width="1440" height="930" loading="lazy"></a><figcaption>经纬度定位</figcaption></figure>
+<figure><a href="../assets/posts/hxy-tool-v3.0.1/translate.webp"><img src="../assets/posts/hxy-tool-v3.0.1/translate.webp" alt="中英翻译" width="1440" height="930" loading="lazy"></a><figcaption>中英翻译</figcaption></figure>
+<figure><a href="../assets/posts/hxy-tool-v3.0.1/zero-width.webp"><img src="../assets/posts/hxy-tool-v3.0.1/zero-width.webp" alt="零宽字符隐写" width="1440" height="930" loading="lazy"></a><figcaption>零宽字符隐写</figcaption></figure>
+<figure><a href="../assets/posts/hxy-tool-v3.0.1/mnemonic-autocomplete.webp"><img src="../assets/posts/hxy-tool-v3.0.1/mnemonic-autocomplete.webp" alt="助记词大全与自动补全" width="1440" height="930" loading="lazy"></a><figcaption>助记词大全与自动补全</figcaption></figure>
+</div>
+<h3>图像与媒体</h3>
+<div class="hxy-gallery">
+<figure><a href="../assets/posts/hxy-tool-v3.0.1/ocr-barcode.webp"><img src="../assets/posts/hxy-tool-v3.0.1/ocr-barcode.webp" alt="二维码与 OCR 识别" width="1440" height="930" loading="lazy"></a><figcaption>二维码与 OCR 识别</figcaption></figure>
+<figure><a href="../assets/posts/hxy-tool-v3.0.1/exif.webp"><img src="../assets/posts/hxy-tool-v3.0.1/exif.webp" alt="EXIF 信息查看" width="1440" height="930" loading="lazy"></a><figcaption>EXIF 信息查看</figcaption></figure>
+<figure><a href="../assets/posts/hxy-tool-v3.0.1/image-dimensions.webp"><img src="../assets/posts/hxy-tool-v3.0.1/image-dimensions.webp" alt="图片长宽修复" width="1440" height="930" loading="lazy"></a><figcaption>图片长宽修复</figcaption></figure>
+<figure><a href="../assets/posts/hxy-tool-v3.0.1/image-combine.webp"><img src="../assets/posts/hxy-tool-v3.0.1/image-combine.webp" alt="双图组合" width="1440" height="930" loading="lazy"></a><figcaption>双图组合</figcaption></figure>
+<figure><a href="../assets/posts/hxy-tool-v3.0.1/gif-extract.webp"><img src="../assets/posts/hxy-tool-v3.0.1/gif-extract.webp" alt="GIF 动图分解" width="1440" height="930" loading="lazy"></a><figcaption>GIF 动图分解</figcaption></figure>
+<figure><a href="../assets/posts/hxy-tool-v3.0.1/lsb.webp"><img src="../assets/posts/hxy-tool-v3.0.1/lsb.webp" alt="LSB 提取" width="1440" height="930" loading="lazy"></a><figcaption>LSB 提取</figcaption></figure>
+</div>
+<h3>文件与磁盘</h3>
+<div class="hxy-gallery">
+<figure><a href="../assets/posts/hxy-tool-v3.0.1/global-search.webp"><img src="../assets/posts/hxy-tool-v3.0.1/global-search.webp" alt="全局搜索" width="1440" height="930" loading="lazy"></a><figcaption>全局搜索</figcaption></figure>
+<figure><a href="../assets/posts/hxy-tool-v3.0.1/aim-mount.webp"><img src="../assets/posts/hxy-tool-v3.0.1/aim-mount.webp" alt="AIM 镜像挂载" width="1440" height="930" loading="lazy"></a><figcaption>AIM 镜像挂载</figcaption></figure>
+</div>
+<h3>连接与服务</h3>
+<div class="hxy-gallery">
+<figure><a href="../assets/posts/hxy-tool-v3.0.1/group-chat.webp"><img src="../assets/posts/hxy-tool-v3.0.1/group-chat.webp" alt="群聊" width="1440" height="930" loading="lazy"></a><figcaption>群聊</figcaption></figure>
+<figure><a href="../assets/posts/hxy-tool-v3.0.1/single-chat.webp"><img src="../assets/posts/hxy-tool-v3.0.1/single-chat.webp" alt="单聊" width="1440" height="930" loading="lazy"></a><figcaption>单聊</figcaption></figure>
+<figure><a href="../assets/posts/hxy-tool-v3.0.1/mcp.webp"><img src="../assets/posts/hxy-tool-v3.0.1/mcp.webp" alt="MCP 服务" width="1440" height="930" loading="lazy"></a><figcaption>MCP 服务</figcaption></figure>
+</div>
+
+        </div>
+        <section class="comments-card">
+          <h2>评论</h2>
+          <p>可以直接用 GitHub 账号留言。</p>
+          <script src="https://utteranc.es/client.js" repo="hxyz486/hxyz486.github.io" issue-term="pathname" theme="github-light" crossorigin="anonymous" async></script>
+        </section>
+      </article>
+      <aside class="article-toc" aria-label="文章目录">
+        <div class="toc-card"><p>目录</p><nav class="toc"><a class="toc-section" href="#notes">界面与做题笔记</a>
+<a class="toc-section" href="#ssh">SSH 终端</a>
+<a class="toc-section" href="#jigsaw">智能拼图</a>
+<a class="toc-section" href="#download">下载与安装</a>
+<a class="toc-section" href="#gallery">各工具截图</a></nav></div>
+      </aside>
+    </main>
+    <footer class="footer">
+      <div class="footer-meta">
+        <p>共撰写了 <strong>15</strong> 篇文章</p>
+        <p>博客已运行 <span data-site-runtime data-start="2026-05-31T09:28:56+08:00">0 天 0 小时 0 分钟 0 秒</span></p>
+      </div>
+      <p>Powered by GitHub Pages · <a href="https://hxyz486.github.io/">https://hxyz486.github.io/</a> · © 2026 郝杏芸</p>
+    </footer>
+    <script src="../site.js"></script>
+  </body>
+</html>
